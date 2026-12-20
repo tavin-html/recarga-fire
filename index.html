@@ -23,6 +23,13 @@ svg{max-width:100%}
 
 /* topo */
 .strip{background:var(--y);color:#000;text-align:center;padding:8px 16px;font-size:13px;font-weight:600}
+.timer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;background:#0b0b0b;border-bottom:1px solid #2a2500;padding:10px 16px}
+.timer-t{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--y)}
+.timer-b{display:flex;align-items:center;gap:6px}
+.timer-u{display:flex;flex-direction:column;align-items:center;min-width:54px;background:#1a1700;border:1px solid #5a5200;border-radius:10px;padding:5px 8px}
+.timer-u b{font-size:22px;font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.timer-u small{font-size:9px;font-weight:700;letter-spacing:1px;color:var(--muted);margin-top:3px}
+.timer-s{font-size:20px;font-weight:800;color:var(--y);margin-bottom:12px}
 .hdr{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:16px 32px;border-bottom:1px solid #1f1f1f;background:#000}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;background:none;border:0;padding:0;cursor:pointer}
 .logo b{font-size:26px;font-weight:800;letter-spacing:.5px;font-style:italic;line-height:1}
@@ -276,6 +283,14 @@ svg{max-width:100%}
 </div>
 </div>
 
+<div class="timer" role="timer" aria-label="Tempo restante da oferta">
+  <span class="timer-t">A OFERTA TERMINA EM</span>
+  <div class="timer-b">
+    <div class="timer-u"><b id="tH">02</b><small>HORAS</small></div><span class="timer-s">:</span>
+    <div class="timer-u"><b id="tM">00</b><small>MIN</small></div><span class="timer-s">:</span>
+    <div class="timer-u"><b id="tS">00</b><small>SEG</small></div>
+  </div>
+</div>
 <div class="strip">PROMOÇÃO: 50% OFF em todos os pacotes de diamantes · Pagamento seguro</div>
 
 <header class="hdr">
@@ -741,6 +756,25 @@ document.addEventListener('keydown', function (e) {
 });
 
 renderGrid(); renderShop(); renderFaq(); renderNick();
+})();
+</script>
+<script>
+/* timer de 2h: começa quando a pessoa abre o site e reinicia ao chegar em zero */
+(function () {
+  var TOTAL = 2 * 60 * 60 * 1000;
+  var start = Date.now();
+  var h = document.getElementById('tH'), m = document.getElementById('tM'), s = document.getElementById('tS');
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var left = TOTAL - ((Date.now() - start) % TOTAL);
+    var sec = Math.ceil(left / 1000);
+    if (sec > 7200) sec = 7200;
+    h.textContent = pad(Math.floor(sec / 3600));
+    m.textContent = pad(Math.floor((sec % 3600) / 60));
+    s.textContent = pad(sec % 60);
+  }
+  tick();
+  setInterval(tick, 250);
 })();
 </script>
 </body>

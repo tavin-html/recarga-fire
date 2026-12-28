@@ -23,13 +23,6 @@ svg{max-width:100%}
 
 /* topo */
 .strip{background:var(--y);color:#000;text-align:center;padding:8px 16px;font-size:13px;font-weight:600}
-.timer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;background:#0b0b0b;border-bottom:1px solid #2a2500;padding:10px 16px}
-.timer-t{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--y)}
-.timer-b{display:flex;align-items:center;gap:6px}
-.timer-u{display:flex;flex-direction:column;align-items:center;min-width:54px;background:#1a1700;border:1px solid #5a5200;border-radius:10px;padding:5px 8px}
-.timer-u b{font-size:22px;font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
-.timer-u small{font-size:9px;font-weight:700;letter-spacing:1px;color:var(--muted);margin-top:3px}
-.timer-s{font-size:20px;font-weight:800;color:var(--y);margin-bottom:12px}
 .hdr{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:16px 32px;border-bottom:1px solid #1f1f1f;background:#000}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;background:none;border:0;padding:0;cursor:pointer}
 .logo b{font-size:26px;font-weight:800;letter-spacing:.5px;font-style:italic;line-height:1}
@@ -41,7 +34,7 @@ svg{max-width:100%}
 .ibtn:hover{border-color:var(--y)}
 
 /* hero */
-.hero{position:relative;overflow:hidden;min-height:540px;padding:28px 32px 96px;background:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.7) 36%,rgba(0,0,0,0) 72%),linear-gradient(0deg,#000 0%,rgba(0,0,0,0) 26%),url(hero.jpg) center 35%/cover no-repeat,#050505}
+.hero{position:relative;overflow:hidden;min-height:540px;padding:28px 32px 96px;background:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.7) 36%,rgba(0,0,0,0) 72%),linear-gradient(0deg,#000 0%,rgba(0,0,0,0) 26%),url(hero.jpg) center top/cover no-repeat,#050505}
 .crumb{font-size:13px;color:var(--muted);display:flex;gap:8px;margin-bottom:40px}
 .crumb a{color:#d0d0d0;text-decoration:none}
 .badge{display:inline-block;background:#1a1700;border:1px solid #5a5200;color:var(--y);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;letter-spacing:1px}
@@ -228,9 +221,24 @@ svg{max-width:100%}
 .logo b{font-size:21px}
 .logo svg{width:30px;height:27px}
 }
+.ny{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.85);display:flex;padding:16px;overflow-y:auto}
+.ny-box{margin:auto;width:100%;max-width:440px;background:#111;border:2px solid var(--y);border-radius:20px;padding:26px 22px;text-align:center;box-shadow:0 0 40px rgba(255,230,0,.35)}
+.ny-box h2{font-size:20px;font-weight:800;color:var(--y);line-height:1.35}
+.ny-box p{margin-top:14px;font-size:15px;line-height:1.6}
+.ny-box .bigbtn{margin-top:20px}
 </style>
 </head>
 <body>
+<div class="ny" id="nyPop" role="dialog" aria-modal="true" aria-labelledby="nyTitle">
+<div class="ny-box">
+<h2 id="nyTitle">🎆 PROMOÇÃO DE ANO NOVO NO FREE FIRE! 🎆</h2>
+<p>🔥 Comece 2027 com tudo! Aproveite <strong>50% DE DESCONTO NA SUA RECARGA DE DIAMANTES</strong> no Free Fire!</p>
+<p>💎 Mais diamantes por menos dinheiro! 🥳 Não perca essa oportunidade de começar o ano economizando!</p>
+<p><strong>🚨 PROMOÇÃO POR TEMPO LIMITADO! 🚨</strong></p>
+<p><strong>VIRE O ANO COM MAIS DIAMANTES! 🎮</strong></p>
+<button class="bigbtn y" id="nyBtn" type="button">Eu Quero</button>
+</div>
+</div>
 
 <!-- icones -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -283,15 +291,7 @@ svg{max-width:100%}
 </div>
 </div>
 
-<div class="timer" role="timer" aria-label="Tempo restante da oferta">
-  <span class="timer-t">A OFERTA TERMINA EM</span>
-  <div class="timer-b">
-    <div class="timer-u"><b id="tH">02</b><small>HORAS</small></div><span class="timer-s">:</span>
-    <div class="timer-u"><b id="tM">00</b><small>MIN</small></div><span class="timer-s">:</span>
-    <div class="timer-u"><b id="tS">00</b><small>SEG</small></div>
-  </div>
-</div>
-<div class="strip">PROMOÇÃO: 50% OFF em todos os pacotes de diamantes · Pagamento seguro</div>
+<div class="strip">🎆 PROMOÇÃO DE ANO NOVO: 50% OFF em todos os pacotes · Válida somente de 28/12/2026 a 04/01/2027</div>
 
 <header class="hdr">
 <button class="logo" data-act="home" aria-label="Recarga Fire, início">
@@ -309,10 +309,11 @@ svg{max-width:100%}
 <section class="hero">
 <div class="crumb"><a href="#" data-act="home">Início</a><span aria-hidden="true">›</span><span>Free Fire</span></div>
 <div style="max-width:620px">
-<div class="badge">PROMOÇÃO ATIVA</div>
+<div class="badge">🎆 ANO NOVO 2027</div>
 <h1>Diamantes<br>para o <em>seu jogo</em></h1>
 <p>Informe seu ID, escolha o pacote e receba os diamantes na sua conta. Simples, rápido e seguro.</p>
 <div class="promo"><big>50%</big><span><strong>OFF</strong>em todos os pacotes</span></div>
+<div class="only">🗓️<span>Promoção válida somente do dia <strong style="color:#fff">28 de dezembro</strong> até o dia <strong style="color:#fff">4 de janeiro</strong></span></div>
 <div class="only"><svg width="16" height="16" style="color:var(--y)" aria-hidden="true"><use href="#shield"/></svg><span>Resgatável apenas no <strong style="color:#fff">Brasil</strong></span></div>
 </div>
 </section>
@@ -483,7 +484,7 @@ var st = {
   nick: { s: 'idle', name: '' },
   faq: 0
 };
-var seq = 0, timer = null;
+var timer = null;
 
 function $(s) { return document.querySelector(s); }
 function cur() { for (var i = 0; i < PK.length; i++) if (PK[i].a === st.sel) return PK[i]; return null; }
@@ -530,33 +531,14 @@ function renderNick() {
 
 function lookup() {
   clearTimeout(timer);
-  var id = st.id;
-  if (id.length < 6) { st.nick = { s: 'idle', name: '' }; renderNick(); renderShop(); return; }
-  st.nick = { s: 'loading', name: '' };
+  st.nick = { s: st.id ? 'loading' : 'idle', name: '' };
   renderNick(); renderShop();
-  var my = ++seq;
+  if (!st.id) return;
+  /* some quando a pessoa para de digitar */
   timer = setTimeout(function () {
-    fetch('/api/nick?id=' + encodeURIComponent(id), { headers: { Accept: 'application/json' } })
-      .then(function (r) {
-        return r.json().then(function (j) { return { status: r.status, j: j }; }, function () { return { status: r.status, j: {} }; });
-      })
-      .then(function (res) {
-        if (my !== seq) return;
-        if (res.status === 200 && res.j && typeof res.j.nickname === 'string' && res.j.nickname) {
-          st.nick = { s: 'ok', name: res.j.nickname };
-        } else if (res.status === 404) {
-          st.nick = { s: 'notfound', name: '' };
-        } else {
-          st.nick = { s: 'error', name: '' };
-        }
-        renderNick(); renderShop();
-      })
-      .catch(function () {
-        if (my !== seq) return;
-        st.nick = { s: 'error', name: '' };
-        renderNick(); renderShop();
-      });
-  }, 450);
+    st.nick = { s: 'idle', name: '' };
+    renderNick(); renderShop();
+  }, 800);
 }
 
 /* ---------- resumo da loja ---------- */
@@ -625,6 +607,27 @@ function copyText(text, inputEl, ok, fail) {
   } else { fallback(); }
 }
 
+/* envia o pedido ao e-mail da loja, sem o cliente precisar fazer nada */
+var lastOrder = '';
+function sendOrder(c, d) {
+  var order = {
+    _subject: 'Pedido Recarga Fire - ID ' + st.id,
+    'ID do jogador': st.id,
+    'Pacote': c.a + ' diamantes',
+    'Valor': 'R$ ' + c.p,
+    'Nome': d.nome + ' ' + d.sobrenome,
+    'email': d.email,
+    'Aviso': 'Pix gerado. Confira no banco se o pagamento caiu antes de entregar.'
+  };
+  var body = JSON.stringify(order);
+  if (body === lastOrder) return;
+  lastOrder = body;
+  fetch('https://formsubmit.co/ajax/' + SUP, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: body, keepalive: true })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { if (String(j.success) !== 'true') lastOrder = ''; })
+    .catch(function () { lastOrder = ''; });
+}
+
 function openPix() {
   var c = cur();
   var code = PIX[st.sel];
@@ -635,6 +638,8 @@ function openPix() {
   $('#pxWho').textContent = (st.nick.s === 'ok' ? st.nick.name + ' (ID ' + st.id + ')' : 'ID ' + st.id);
   $('#pixCopyLbl').textContent = 'COPIAR CÓDIGO COPIA E COLA';
   setMsg($('#pixMsg'), '');
+  var d = readData();
+  sendOrder(c, d);
   openOv('#pixOv', '#pixClose');
 }
 
@@ -759,22 +764,11 @@ renderGrid(); renderShop(); renderFaq(); renderNick();
 })();
 </script>
 <script>
-/* timer de 2h: começa quando a pessoa abre o site e reinicia ao chegar em zero */
 (function () {
-  var TOTAL = 2 * 60 * 60 * 1000;
-  var start = Date.now();
-  var h = document.getElementById('tH'), m = document.getElementById('tM'), s = document.getElementById('tS');
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function tick() {
-    var left = TOTAL - ((Date.now() - start) % TOTAL);
-    var sec = Math.ceil(left / 1000);
-    if (sec > 7200) sec = 7200;
-    h.textContent = pad(Math.floor(sec / 3600));
-    m.textContent = pad(Math.floor((sec % 3600) / 60));
-    s.textContent = pad(sec % 60);
-  }
-  tick();
-  setInterval(tick, 250);
+  var pop = document.getElementById('nyPop'), btn = document.getElementById('nyBtn');
+  document.body.style.overflow = 'hidden';
+  btn.focus();
+  btn.addEventListener('click', function () { pop.hidden = true; document.body.style.overflow = ''; });
 })();
 </script>
 </body>

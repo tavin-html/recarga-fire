@@ -65,16 +65,3 @@ Abra `https://SEU-SITE.vercel.app/api/nick?id=123456789` (use um ID real):
 3. Preenche nome, sobrenome e e-mail e clica em **Finalizar e ir ao pagamento**.
 4. Aparece a tela com o **Pix copia e cola** e o botão de copiar.
 
-## Importante
-
-- **O site não recebe os pedidos nem confirma o Pix.** Ele não tem banco de dados e
-  não envia os dados do cliente para lugar nenhum. Para os diamantes serem
-  depositados de verdade, é preciso um serviço que avise quando o Pix cair e faça o
-  envio (por exemplo, um gateway de Pix com webhook). Sem isso, a entrega é manual.
-  Os dados de "Seus dados" (nome, sobrenome, e-mail) ficam só na tela do cliente.
-- **Os códigos Pix e o e-mail ficam visíveis no código da página.** São dados que o
-  cliente já vê, mas qualquer pessoa pode copiá-los.
-- **Para mudar preços ou códigos Pix**, edite as listas `PK` e `PIX` no começo do
-  `<script>` em `index.html`. Cada código Pix tem o valor fixo do pacote.
-- **Imagem e nome:** `hero.jpg` é arte do Free Fire (Garena). Confira se pode usá-la
-  na sua loja e troque por uma sua se preferir.
